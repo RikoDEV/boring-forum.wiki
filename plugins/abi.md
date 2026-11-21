@@ -361,7 +361,7 @@ are cooked through the plugin-aware path (posting, editing, re-cooking), at most
 
 Since Host API 1.3 a plugin can host a whole content section of the site (a blog, a gallery, a
 download library): pages of its own, forms, SEO, a feed, search, a review queue and files. The
-reference is [`docs/examples/plugins/notes-app`](https://github.com/RikoDEV/boring-forum/blob/b0653170639d585519c503964a7010afd023642b/examples/plugins/notes-app) (a small blog, built
+reference is [`docs/examples/plugins/notes-app`](https://github.com/RikoDEV/boring-forum/blob/cc6edccf13fb2ba889bbff767fd19d3a79e93b5b/examples/plugins/notes-app) (a small blog, built
 with `sh build.sh`); the host does every check that matters before and after the plugin runs.
 
 ### Routes and pages (`pages`)
