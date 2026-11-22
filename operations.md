@@ -165,13 +165,32 @@ it, exports it and imports it into the forum, as the schema-owning database role
 forum is touched, and re-running skips what is already there. Run the commands below from the
 directory that holds your `compose.yml` and `.env`.
 
-```sh
-# Discourse: give it the backup .tar.gz (its uploads are inside)
-docker compose --profile import run --rm -v "$PWD/backup:/in:ro" importer discourse /in/backup.tar.gz
+The importer runs in its own container, so it only sees what you mount into it. Put everything the
+old forum gave you in one folder next to your `compose.yml`, mount that folder at `/in`, and write
+every path after the source name as it is **inside the container**, starting with `/in/`. A bare
+filename is looked for in the container's own folder and not found.
 
-# Everything else: a SQL dump of the old database, and the old site's folder for attachments
-docker compose --profile import run --rm -v "$PWD/old:/in:ro" importer phpbb /in/forum.sql.gz --files /in/phpbb
+```sh
+mkdir -p import
+mv ~/Downloads/backup-2026-11-21.tar.gz import/        # the file from the old forum
+
+docker compose --profile import run --rm -v "$PWD/import:/in:ro" importer \
+  discourse /in/backup-2026-11-21.tar.gz
 ```
+
+`-v "$PWD/import:/in:ro"` is the mount: your `import` folder appears as `/in`, read-only. A Discourse
+backup is one `.tar.gz` and its uploads are inside it. Every other forum needs a SQL dump of its
+database, and its site folder for attachments and avatars (`--files`), also under `/in`:
+
+```sh
+ls import/
+#   forum.sql.gz   phpbb/            <- the dump, and the old site's folder
+
+docker compose --profile import run --rm -v "$PWD/import:/in:ro" importer \
+  phpbb /in/forum.sql.gz --files /in/phpbb
+```
+
+First add `--dry-run` to either command: it exports and counts without writing anything to the forum.
 
 | Source | Backup you give | `--files` (optional: attachments, avatars) |
 | --- | --- | --- |
@@ -206,6 +225,7 @@ for real. Passwords carry over for Discourse, IPS, MyBB, phpBB, Flarum, XenForo 
 | `BF_IMPORT_PUBLIC` | unset | `1` lets guests read every imported forum that does not say `public` |
 | `BF_IMPORT_PLUGINS` | on | `0` skips plugin hooks while importing |
 
+Discourse members also keep their outside logins: DiscourseConnect (SSO) and the Google, GitHub, Discord and Microsoft accounts they linked, so they sign in the same way here. Set up the same logins under Settings, Outside logins (the client IDs and secrets are not exported); a member whose login is not set up here can still use their password or a reset email. Other Discourse login providers (Facebook, Twitter, and so on) are not carried over.
 IPS, phpBB and Discourse members keep their passwords, which are upgraded at their next sign-in. For phpBB, give the importer the phpBB folder (the one holding `files/` and `images/`) as `BF_IMPORT_FILES`: attachments and uploaded avatars are copied from it, and forums only staff can read are left out. For MyBB, `BF_IMPORT_FILES` is the MyBB folder (the one holding `uploads/`); its password hashes are checked and replaced at first sign-in, and forums guests and members cannot read forums are left out. `tools/importers/fixtures/` rebuilds phpBB and MyBB test installs to try the exports on.
 
 Imports cover members (with their trust level, and the days they visited and topics they read, which count toward the levels here) and their avatars, forums (in the source's order), topics (with how many times each was viewed), posts, tags, groups, polls, reactions, private messages between people and the files posts use. A file this site does not accept (its kind or size) is skipped and counted. Permissions are not imported: forums get the default permissions, so check private forums before opening the site. Imported members never become staff; promote the accounts that should be, in the admin panel or with `UPDATE users SET primary_group_id = 4 WHERE username_lower = '…'`.
