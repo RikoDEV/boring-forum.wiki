@@ -101,7 +101,9 @@ whether posts count toward members' totals.
 - **Themes**, **Colour schemes**, **Widgets** (the blocks on each page), **Advertisements** and
   **Navigation** (the header links). Most pages also have an *Edit layout* button on
   the site itself, for administrators. See [Features and settings](features).
-  An advertisement may be plain HTML or an ad network's code with its scripts. It runs as
+  An advertisement is an image banner or code. A banner is a PNG, JPEG, WebP or GIF uploaded
+  in the ad's dialog, with a description for screen readers and, if you like, a counted link;
+  it shrinks to fit narrow screens. Code is plain HTML or an ad network's code with its scripts. It runs as
   written, so paste only code you trust; the page's security policy then allows its inline
   scripts and the hosts its `<script src>` names. For Google AdSense, paste the ad unit and
   put the `adsbygoogle.js` loader tag in the same ad or in *Custom code → HTML in `<head>`*;
@@ -117,10 +119,17 @@ whether posts count toward members' totals.
   header search and old links to a moved setting lead there.
 - **Backups**: [see Operations](operations#backup-and-restore).
 - **Plugins**, **Webhooks and apps**, **Federation**, **AI**, **Automation**, **Data Explorer**.
-- **Mail log**: outgoing email, newest first; failed messages are retried up to five times.
-- **Staff log**: who did what. Entries cannot be edited, even by the application.
-- **Logs** and **Maintenance**: recount statistics, re-cook posts, rebuild search indexes, run
+- **Maintenance**: recount statistics, re-cook posts, rebuild search indexes, run
   housekeeping, clear caches, offline mode, and the settings export and import.
+
+**Logs**
+- **Staff log**: who did what. Entries cannot be edited, even by the application.
+- **Mail log**: outgoing email, newest first; failed messages are retried up to five times.
+- **System log**: server errors, scheduled tasks, failed sign-ins, and what browsers blocked under the
+  Content-Security-Policy (the rule, what was blocked, on which page and how often). If something
+  you added does not show, look there, and allow its host under **Settings → Custom code → Allowed
+  hosts** (pictures: **Allowed image hosts**). Anyone can send such a report, so allow only hosts
+  you know.
 
 ## Share pictures
 
