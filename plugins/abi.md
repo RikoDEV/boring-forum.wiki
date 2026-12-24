@@ -140,8 +140,8 @@ Run in order; an answer of `{"reject": "message"}` stops the action and shows th
 
 | Hook | `data` | Answer |
 | --- | --- | --- |
-| `post.before_create` | `{raw, author_id}` | `{"data": {"raw": "..."}}` to change the text |
-| `post.before_cook` | `{raw, author_id}` | same |
+| `post.before_create` | `{raw, author_id}`, and `title` for the first post of a new topic | `{"data": {"raw": "..."}}` to change the text |
+| `post.before_cook` | same as above | same |
 | `item.before_create` | `{title}` | `{"data": {"title": "..."}}` |
 | `search.query` | `{q}` | `{"data": {"q": "..."}}` |
 | `user.before_register` | `{username, email}` | `{"reject": ...}` |
@@ -364,7 +364,7 @@ are cooked through the plugin-aware path (posting, editing, re-cooking), at most
 
 Since Host API 1.3 a plugin can host a whole content section of the site (a blog, a gallery, a
 download library): pages of its own, forms, SEO, a feed, search, a review queue and files. The
-reference is [`docs/examples/plugins/notes-app`](https://github.com/RikoDEV/boring-forum/blob/efa23323b91c07abab6368e1d48793a9906aeb60/examples/plugins/notes-app) (a small blog, built
+reference is [`docs/examples/plugins/notes-app`](https://github.com/RikoDEV/boring-forum/blob/90ae67791057e20b889d81829a0f0b0918e64f01/examples/plugins/notes-app) (a small blog, built
 with `sh build.sh`); the host does every check that matters before and after the plugin runs.
 
 ### Routes and pages (`pages`)
